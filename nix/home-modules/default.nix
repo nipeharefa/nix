@@ -12,6 +12,7 @@
     ./sops.nix
     ./starship.nix
     ./tmux
+    # ./opencode.nix
     (
       { ... }:
       {

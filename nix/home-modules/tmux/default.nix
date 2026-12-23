@@ -98,8 +98,11 @@
       # Left side: session name and window info
       set -g status-left "#[bg=#89b4fa,fg=#1e1e2e,bold] #S #[bg=#313244,fg=#89b4fa]#[bg=#313244,fg=#cdd6f4] #(whoami) #[bg=#1e1e2e,fg=#313244]"
       
-      # Right side: time and system info
-      set -g status-right "#[bg=#1e1e2e,fg=#313244]#[bg=#313244,fg=#cdd6f4] %Y-%m-%d #[bg=#313244,fg=#89b4fa]#[bg=#89b4fa,fg=#1e1e2e,bold] %H:%M "
+      # Right side: time and system info. The leading job is continuum's autosave
+      # hook: injected here because its own status-right injection races with this
+      # line and silently loses. The script exits immediately unless the 15 min
+      # interval has elapsed.
+      set -g status-right "#(${pkgs.tmuxPlugins.continuum}/share/tmux-plugins/continuum/scripts/continuum_save.sh)#[bg=#1e1e2e,fg=#313244]#[bg=#313244,fg=#cdd6f4] %Y-%m-%d #[bg=#313244,fg=#89b4fa]#[bg=#89b4fa,fg=#1e1e2e,bold] %H:%M "
       
       # Window status
       set -g window-status-format "#[bg=#1e1e2e,fg=#6c7086] #I:#W "
@@ -150,10 +153,14 @@
       # Essential plugins
       {
         plugin = resurrect;
+        # Defaults C-s/C-r are shadowed by the split and mouse-reset binds, so
+        # save/restore move to keys nothing else claims.
         extraConfig = ''
           set -g @resurrect-strategy-nvim 'session'
           set -g @resurrect-capture-pane-contents 'on'
           set -g @resurrect-save-shell-history 'on'
+          set -g @resurrect-save 'a'
+          set -g @resurrect-restore 'R'
         '';
       }
       {

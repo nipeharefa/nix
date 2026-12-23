@@ -12,11 +12,18 @@ let
 
   ai = with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
     claude-code
-    opencode
-    opencode2
+    dsh
     rtk
     qmd
+    ai-memory
   ];
+
+  # Shim agar binary opencode2 bisa dipanggil sebagai `opencode`.
+  opencodeCli = pkgs.runCommandLocal "opencode-cli" { } ''
+    mkdir -p $out/bin
+    ln -s ${inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode2}/bin/opencode2 \
+          $out/bin/opencode
+  '';
 
   redisCli = pkgs.runCommandLocal "redis-cli-only" { } ''
     mkdir -p $out/bin
@@ -32,6 +39,7 @@ let
     (mkSopsCmd "get_home_password" "home-password.yaml")
 
     pgCli
+    opencodeCli
 
     bats
 
@@ -105,6 +113,7 @@ let
     mkcert
 
     bitwarden-cli
+    bws
 
     nerd-fonts.jetbrains-mono
     nerd-fonts.fira-mono

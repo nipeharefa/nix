@@ -14,6 +14,8 @@
     sops.inputs.nixpkgs.follows = "nixpkgs";
 
     llm-agents.url = "github:numtide/llm-agents.nix";
+
+    rustman-nix.url = "github:nipeharefa/rustman-nix";
   };
 
   outputs =
@@ -54,6 +56,6 @@
         };
       };
 
-      devShells.${system} = import ./devShells.nix { inherit pkgs; };
+      devShells.${system} = import ./devShells.nix { inherit pkgs inputs; };
     };
 }

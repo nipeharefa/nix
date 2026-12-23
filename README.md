@@ -18,6 +18,7 @@ dev fe         # node 24 + yarn + pnpm 10
 dev bun
 dev flyctl
 dev swagger
+dev rustman    # Rustman app bundle, open with open-rustman
 ```
 
 Existing shells live under `devShells.nix`; add a new one by adding a block

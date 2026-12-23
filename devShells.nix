@@ -1,8 +1,14 @@
 ##################################################################
 #                       Development shells
 ##################################################################
-{ pkgs }:
-
+{ pkgs, inputs }:
+let
+  rustmanPackage =
+    inputs.rustman-nix.packages.${pkgs.stdenv.hostPlatform.system}.rustman;
+  openRustman = pkgs.writeShellScriptBin "open-rustman" ''
+    exec /usr/bin/open "${rustmanPackage}/Applications/Rustman.app" "$@"
+  '';
+in
 {
   bun = pkgs.mkShell {
     buildInputs = [ pkgs.bun ];
@@ -52,6 +58,15 @@
     ];
     shellHook = ''
       echo "PHP dev shell ready (php ${pkgs.php83.version})"
+    '';
+  };
+  rustman = pkgs.mkShell {
+    buildInputs = [
+      rustmanPackage
+      openRustman
+    ];
+    shellHook = ''
+      echo "Rustman devShell ready. Run: open-rustman"
     '';
   };
   rust = pkgs.mkShell {
