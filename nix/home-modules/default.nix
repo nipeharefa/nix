@@ -2,6 +2,7 @@
 {
   imports = [
     ./awscli
+    ./claude.nix
     ./fish.nix
     ./fzf.nix
     ./git.nix
