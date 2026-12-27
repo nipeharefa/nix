@@ -19,6 +19,7 @@ dev bun
 dev flyctl
 dev swagger
 dev rustman    # Rustman app bundle, open with open-rustman
+dev video      # ffmpeg + playwright chromium + fonts for video rendering
 ```
 
 Existing shells live under `devShells.nix`; add a new one by adding a block

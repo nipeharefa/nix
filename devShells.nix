@@ -60,6 +60,24 @@ in
       echo "PHP dev shell ready (php ${pkgs.php83.version})"
     '';
   };
+  video = pkgs.mkShell {
+    buildInputs = with pkgs; [
+      ffmpeg
+      python3
+      python3Packages.playwright
+      playwright-driver
+      python3Packages.numpy
+      python3Packages.scipy
+      python3Packages.pillow
+      fraunces
+      inter
+      jetbrains-mono
+    ];
+    PLAYWRIGHT_BROWSERS_PATH = "${pkgs.playwright-driver.browsers}";
+    shellHook = ''
+      echo "video devShell ready (ffmpeg, playwright chromium, fonts)"
+    '';
+  };
   rustman = pkgs.mkShell {
     buildInputs = [
       rustmanPackage
