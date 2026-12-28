@@ -20,6 +20,7 @@ dev flyctl
 dev swagger
 dev rustman    # Rustman app bundle, open with open-rustman
 dev video      # ffmpeg + playwright chromium + fonts for video rendering
+dev herdr      # Herdr desktop app + hc CLI (herdr-app, herdr-core) from llm-agents.nix
 ```
 
 Existing shells live under `devShells.nix`; add a new one by adding a block

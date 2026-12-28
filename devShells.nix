@@ -87,6 +87,18 @@ in
       echo "Rustman devShell ready. Run: open-rustman"
     '';
   };
+  herdr = pkgs.mkShell {
+    buildInputs =
+      with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+      [
+        herdr
+        herdr-core
+        herdr-app
+      ];
+    shellHook = ''
+      echo "Herdr devShell ready (herdr-app, herdr, hc)"
+    '';
+  };
   rust = pkgs.mkShell {
     buildInputs = with pkgs; [
       rustc
