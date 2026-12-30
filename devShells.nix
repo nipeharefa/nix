@@ -23,6 +23,9 @@ in
   flyctl = pkgs.mkShell {
     buildInputs = [ pkgs.flyctl ];
   };
+  trivy = pkgs.mkShell {
+    buildInputs = [ pkgs.trivy ];
+  };
   swagger = pkgs.mkShell {
     buildInputs = with pkgs; [
       # Swagger

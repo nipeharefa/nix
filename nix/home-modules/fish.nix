@@ -200,7 +200,7 @@
         body = ''
           if test (count $argv) -eq 0
             if not set -q dev_shells
-              set -g dev_shells rust bun fe flyctl swagger gcloud rails php rustman video herdr
+              set -g dev_shells rust bun fe flyctl trivy swagger gcloud rails php rustman video herdr
             end
             set -l picked (printf '%s\n' $dev_shells | ${pkgs.fzf}/bin/fzf --height=40% --reverse --prompt='devShell> ')
             if test -z "$picked"
@@ -366,7 +366,7 @@
       complete -c gwl -d "List all worktrees"
 
       # Completion for dev function - list available devShells
-      set -g dev_shells rust bun fe flyctl swagger gcloud rails php rustman video herdr
+      set -g dev_shells rust bun fe flyctl trivy swagger gcloud rails php rustman video herdr
       complete -c dev -a '$dev_shells' -d 'devShells'
 
       # Completion for kcn function - autocomplete namespaces

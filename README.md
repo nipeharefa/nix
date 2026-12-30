@@ -17,6 +17,7 @@ dev gcloud     # gcloud + gke-gcloud-auth-plugin
 dev fe         # node 24 + yarn + pnpm 10
 dev bun
 dev flyctl
+dev trivy      # trivy vulnerability scanner CLI
 dev swagger
 dev rustman    # Rustman app bundle, open with open-rustman
 dev video      # ffmpeg + playwright chromium + fonts for video rendering
